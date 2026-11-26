@@ -1,0 +1,19 @@
+{
+  "id": "example-pack:char-mira-lampwright",
+  "name": "Mira Lampwright",
+  "ruleset": "2014",
+  "level": 1,
+  "species": "Human",
+  "background": "Guild Artisan",
+  "classes": [{ "name": "Fighter", "level": 1, "hitDie": "d10" }],
+  "abilities": { "str": 15, "dex": 13, "con": 14, "int": 10, "wis": 12, "cha": 8 },
+  "hp": { "current": 12, "max": 12, "temp": 0 },
+  "ac": 16,
+  "speed": 30,
+  "proficiencyBonus": 2,
+  "savingThrows": ["str", "con"],
+  "skills": ["athletics", "perception"],
+  "equipment": ["example-pack:travelers-lamp"],
+  "features": ["example-pack:feat-steady-hands"],
+  "spells": []
+}

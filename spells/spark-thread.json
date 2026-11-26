@@ -1,0 +1,29 @@
+{
+  "id": "example-pack:spark-thread",
+  "name": "Spark Thread",
+  "category": "spell",
+  "source": "Example Pack",
+  "ruleset": "2014",
+  "spellLevel": 1,
+  "school": "Evocation",
+  "castingTime": "1 action",
+  "range": "30 feet",
+  "components": "V, S",
+  "duration": "Instantaneous",
+  "concentration": false,
+  "ritual": false,
+  "activities": [
+    {
+      "id": "act-cast-spark-thread",
+      "name": "Spark Thread",
+      "type": "attack",
+      "actionEconomy": "action",
+      "attackAbility": "int",
+      "damageFormula": "2d6",
+      "damageType": "lightning"
+    }
+  ],
+  "entries": [
+    "You flick a thread of crackling light at a creature you can see within range. Make a ranged spell attack. On a hit the target takes 2d6 lightning damage."
+  ]
+}

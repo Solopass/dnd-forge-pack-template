@@ -1,0 +1,65 @@
+# dnd-forge pack template
+
+A starter for a content pack for [dnd-forge](https://github.com/Solopass/dnd-forge). Click "Use this template" (or copy the folder), edit `pack.json`, replace the examples with your own content, push, and install it in the app.
+
+## What a pack is
+
+A Git repository with a `pack.json` at its root and content files beside it. dnd-forge reads the repo from GitHub, imports everything `pack.json` lists, and remembers which pack each entry came from, so a pack can be updated or removed cleanly.
+
+## pack.json
+
+| Field | Required | Meaning |
+|---|---|---|
+| `format` | yes | Always `"dnd-forge-pack@1"`. |
+| `id` | yes | Lower-case letters, digits and hyphens (`my-pack`). Used to namespace ids. |
+| `name` | yes | Display name. |
+| `version` | yes | Your own version, e.g. `"1.0.0"`. |
+| `author`, `license`, `description` | no | Shown in the Packs list. |
+| `ruleset` | no | `"2014"`, `"2024"` or `"any"`. |
+| `requires` | no | Ids of other packs this builds on (the app warns if one is missing). |
+| `content` | at least one of these three | Paths or globs (`*`, `**`) of content files, e.g. `["monsters/*.json", "spells/**/*.md"]`. |
+| `characters` | | Paths or globs of character files. |
+| `campaign` | | A JSON file with campaign binder entries. |
+
+Paths are relative to the repo root; absolute paths and `..` are rejected.
+
+In `pack.json` the ruleset may be `"any"`, but each content entry must say `"2014"` or `"2024"` (the validator repairs unknown values and reports them). Markdown statblocks are given their category from the folder they sit in, so keep them in `monsters/`.
+
+## File formats
+
+The importer looks at the content, not the extension:
+
+- dnd-forge JSON: one object or an array per file (see the examples in each folder).
+- 5e.tools JSON (spell, monster, item and feat bundles).
+- Free5e / homebrew Markdown: statblocks (see `monsters/moss-wraith.md`), or `# Name` followed by `Type: weapon` style lines and text.
+- CSV / TSV tables of gear, weapons, armor or spells.
+
+Odd values (fractional CR, dice like `1d8 + 3`, 5e.tools tags) are repaired on import and listed as notes; entries that cannot be understood are rejected with a reason.
+
+## Ids and namespacing
+
+Give entries an `id` like `my-pack:lantern-moth` if you want stable ids (characters refer to items, features and spells by id). Entries without an id get `<pack id>:<slug of the name>` on install, so two packs never collide and uninstalling removes exactly this pack's entries.
+
+## Images
+
+Use `"imageUrl": "./images/x.png"` (resolved to the pinned commit of your repo), or an `https://` URL. Optional `"artCredit"`. Details in `images/README.md`. Avoid hotlinking other sites; they can break or block you.
+
+## Licensing
+
+A public repo must contain only content you have the right to publish (your own work, or material under an open licence such as the SRD under CC-BY-4.0, with credit). Material from purchased books belongs in a private repo. The template itself is CC-BY-4.0 (`LICENSE`); set `license` in `pack.json` to whatever applies to your content.
+
+## Install in dnd-forge
+
+- Anyone: open Packs, choose Add pack from GitHub, and enter `owner/repo` or `owner/repo@ref` (a tag, branch or commit).
+- DM: link the pack under Campaign packs; players at the table receive the same pinned version.
+
+## Validate locally
+
+```
+git clone https://github.com/Solopass/dnd-forge
+cd dnd-forge
+bun install
+bun run content:validate --pack ../path-to-your-pack
+```
+
+The report lists accepted, repaired and rejected entries; the command exits 1 if anything is rejected. The included GitHub Action (`.github/workflows/validate.yml`) runs the same check on every push and pull request.

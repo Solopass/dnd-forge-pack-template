@@ -1,0 +1,12 @@
+{
+  "format": "dnd-forge-pack@1",
+  "id": "example-pack",
+  "name": "Example Pack",
+  "version": "0.1.0",
+  "author": "Your name",
+  "license": "CC-BY-4.0",
+  "ruleset": "any",
+  "description": "A starter pack for dnd-forge: one tiny example of every kind of content. Replace it with your own.",
+  "content": ["monsters/*", "spells/*", "items/*", "features/*"],
+  "characters": ["characters/*.json"]
+}

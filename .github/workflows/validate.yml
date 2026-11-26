@@ -1,0 +1,22 @@
+name: Validate pack
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout this pack
+        uses: actions/checkout@v4
+        with:
+          path: pack
+      - name: Checkout dnd-forge
+        uses: actions/checkout@v4
+        with:
+          repository: Solopass/dnd-forge
+          path: app
+      - uses: oven-sh/setup-bun@v2
+      - name: Validate
+        run: cd app && bun install --frozen-lockfile && bun run content:validate --pack ../pack

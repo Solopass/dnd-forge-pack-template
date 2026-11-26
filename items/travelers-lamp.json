@@ -1,0 +1,12 @@
+{
+  "id": "example-pack:travelers-lamp",
+  "name": "Traveler's Lamp",
+  "category": "gear",
+  "source": "Example Pack",
+  "ruleset": "2014",
+  "imageUrl": "./images/travelers-lamp.png",
+  "artCredit": "Example art by Your name, CC BY 4.0",
+  "entries": [
+    "A brass lamp with a hooded shutter. It sheds bright light in a 20-foot radius and dim light for another 20 feet, and burns for 8 hours on one flask of oil."
+  ]
+}

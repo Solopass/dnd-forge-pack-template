@@ -1,0 +1,30 @@
+{
+  "id": "example-pack:lantern-moth",
+  "name": "Lantern Moth",
+  "category": "monster",
+  "source": "Example Pack",
+  "ruleset": "2014",
+  "monsterMeta": {
+    "ac": 12,
+    "hp": 9,
+    "dexModifier": 2,
+    "cr": "1/8",
+    "size": "small",
+    "speeds": "10 ft, Fly 40 ft",
+    "senses": "Darkvision 60 ft, Passive Perception 12"
+  },
+  "activities": [
+    {
+      "id": "act-lantern-moth-flutter",
+      "name": "Dusting Wing",
+      "type": "attack",
+      "actionEconomy": "action",
+      "attackBonusFormula": "4",
+      "damageFormula": "1d4+2",
+      "damageType": "bludgeoning"
+    }
+  ],
+  "entries": [
+    "A fist-sized moth whose abdomen glows like a shuttered lantern. It drifts toward travelers at dusk and is harmless unless cornered."
+  ]
+}
