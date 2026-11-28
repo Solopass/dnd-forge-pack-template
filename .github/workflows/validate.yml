@@ -20,3 +20,18 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - name: Validate
         run: cd app && bun install --frozen-lockfile && bun run content:validate --pack ../pack
+      - name: Quality report
+        run: cd app && bun run content:report --pack ../pack --out ../CONTENT_REPORT.md
+      - name: Add report to the job summary
+        run: |
+          if [ "$(stat -c %s CONTENT_REPORT.md)" -gt 900000 ]; then
+            head -c 900000 CONTENT_REPORT.md >> "$GITHUB_STEP_SUMMARY"
+            printf '\n\n...report truncated, see the CONTENT_REPORT artifact.\n' >> "$GITHUB_STEP_SUMMARY"
+          else
+            cat CONTENT_REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: CONTENT_REPORT
+          path: CONTENT_REPORT.md

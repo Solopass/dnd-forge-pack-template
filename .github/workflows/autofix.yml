@@ -1,0 +1,54 @@
+name: Content auto-fix
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  autofix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout this pack
+        uses: actions/checkout@v4
+        with:
+          path: pack
+      - name: Checkout dnd-forge
+        uses: actions/checkout@v4
+        with:
+          repository: Solopass/dnd-forge
+          path: app
+      - uses: oven-sh/setup-bun@v2
+      - name: Install dnd-forge
+        run: cd app && bun install --frozen-lockfile
+      - name: Apply safe fixes
+        run: cd app && bun run content:validate --pack ../pack --fix | tee ../fix-summary.txt
+      - name: Refresh quality report
+        run: cd app && bun run content:report --pack ../pack --out ../pack/CONTENT_REPORT.md
+      - name: Write PR body
+        run: |
+          {
+            echo '## Auto-fix summary'
+            echo
+            echo '```'
+            grep -E '^(Fixed|Skipped|Fixable by hand|Auto-fix|.*no id added)' fix-summary.txt || echo 'No JSON files needed fixing.'
+            echo '```'
+            echo
+            echo '## Quality report (first lines)'
+            echo
+            head -n 40 pack/CONTENT_REPORT.md
+            echo
+            echo 'Full report: CONTENT_REPORT.md in this PR.'
+          } > pr-body.md
+      - name: Open or update the pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          path: pack
+          branch: bot/content-autofix
+          title: Content auto-fix and quality report
+          body-path: pr-body.md
+          commit-message: Content auto-fix and quality report
