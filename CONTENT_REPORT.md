@@ -21,7 +21,11 @@
 
 ## Cross-pack clashes
 
-Compared with 317 entries (SRD built-ins and any other packs given): 0 exact name match(es), 0 near duplicate(s).
+Compared with 3471 entries (SRD built-ins and any other packs given): 0 exact name match(es), 1 near duplicate(s).
+
+| Kind | Category | This pack | Other | Other source |
+|---|---|---|---|---|
+| near | gear | Traveler's Lamp | Lamp | SRD 5.1 (2014) |
 
 ## Entries, worst first
 
