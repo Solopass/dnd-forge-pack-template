@@ -20,6 +20,13 @@ A Git repository with a `pack.json` at its root and content files beside it. dnd
 | `content` | at least one of these three | Paths or globs (`*`, `**`) of content files, e.g. `["monsters/*.json", "spells/**/*.md"]`. |
 | `characters` | | Paths or globs of character files. |
 | `campaign` | | A JSON file with campaign binder entries. |
+| `subclasses` | no | Subclasses with grants and resource pools (`parentClass` names the class). |
+| `classes` | no | Whole new classes: `name`, `hitDie` (6/8/10/12), optional `casterProgression`, saves, skills, grants by level, resource pools. They show up in Level-Up and New Character. |
+| `spellLists` | no | Class spell lists: `{ "<class>": ["Spell name", ...] }`. |
+| `rollTables` | no | Random tables for the Table Tools panel: `{ id, name, formula?, rows: [{ weight?, text }] }`. |
+| `decks` | no | Card decks for the Table Tools panel: `{ id, name, cards: [ "text" or { name, text?, count? } ] }`. |
+
+Full field details and examples: [PACK_GUIDE.md](https://github.com/Solopass/dnd-forge/blob/main/docs/PACK_GUIDE.md) in dnd-forge.
 
 Paths are relative to the repo root; absolute paths and `..` are rejected.
 

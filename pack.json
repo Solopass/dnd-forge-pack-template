@@ -8,5 +8,29 @@
   "ruleset": "any",
   "description": "A starter pack for dnd-forge: one tiny example of every kind of content. Replace it with your own.",
   "content": ["monsters/*", "spells/*", "items/*", "features/*"],
-  "characters": ["characters/*.json"]
+  "characters": ["characters/*.json"],
+  "rollTables": [
+    {
+      "id": "lamp-trouble",
+      "name": "Lamp trouble",
+      "formula": "1d4",
+      "rows": [
+        { "text": "The wick sputters out." },
+        { "text": "The glass cracks; the light dims to half." },
+        { "text": "A moth swarm gathers around the flame." },
+        { "text": "The lamp burns blue for an hour." }
+      ]
+    }
+  ],
+  "decks": [
+    {
+      "id": "omen-cards",
+      "name": "Omen cards",
+      "cards": [
+        { "name": "The Lantern", "text": "Something hidden comes to light." },
+        { "name": "The Moth", "text": "A small thing is drawn toward danger." },
+        { "name": "The Moss", "text": "Patience is rewarded.", "count": 2 }
+      ]
+    }
+  ]
 }
