@@ -20,10 +20,17 @@
       "actionEconomy": "action",
       "attackAbility": "int",
       "damageFormula": "2d6",
-      "damageType": "lightning"
+      "damageType": "lightning",
+      "attackBonusFormula": "@spell_atk",
+      "upcastDicePerLevel": "1d6"
     }
   ],
   "entries": [
-    "You flick a thread of crackling light at a creature you can see within range. Make a ranged spell attack. On a hit the target takes 2d6 lightning damage."
+    "You flick a thread of crackling light at a creature you can see within range. Make a ranged spell attack. On a hit the target takes 2d6 lightning damage.",
+    "At Higher Levels. When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d6 for each slot level above 1st."
+  ],
+  "classes": [
+    "sorcerer",
+    "wizard"
   ]
 }

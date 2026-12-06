@@ -28,6 +28,8 @@ A Git repository with a `pack.json` at its root and content files beside it. dnd
 
 Full field details and examples: [PACK_GUIDE.md](https://github.com/Solopass/dnd-forge/blob/main/docs/PACK_GUIDE.md) in dnd-forge.
 
+Entries only work when they use the values the app understands: formula tokens (`@mod`, `@prof`, `@spell`, `@spell_dc`, `@spell_atk`, `@cantripd10`, ...), modifier targets (`ac.bonus`, `initiative`, `attack.ranged`, ...), damage types, weapon fields (`weapon.kind`, `ranged`, `properties`, `range`, `versatileDamage`) and pool ids. The full lists are in PACK_GUIDE's "Fields and allowed values" section. The validator notes unknown values (an unknown modifier target is dropped). Examples here: `items/thread-cutter.json` (weapon), `items/lamplighter-coat.json` (armor), `spells/spark-thread.json` (spell attack with upcast), `features/feat-steady-hands.json` (modifier).
+
 Paths are relative to the repo root; absolute paths and `..` are rejected.
 
 In `pack.json` the ruleset may be `"any"`, but each content entry must say `"2014"` or `"2024"` (the validator repairs unknown values and reports them). Markdown statblocks are given their category from the folder they sit in, so keep them in `monsters/`.

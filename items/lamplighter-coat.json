@@ -1,0 +1,16 @@
+{
+  "id": "example-pack:lamplighter-coat",
+  "name": "Lamplighter's Coat",
+  "category": "armor",
+  "source": "Example Pack",
+  "ruleset": "2014",
+  "weight": 8,
+  "acFormula": {
+    "base": 11,
+    "dexCap": null
+  },
+  "activities": [],
+  "entries": [
+    "Light armor. A waxed leather coat. AC 11 + your Dexterity modifier."
+  ]
+}

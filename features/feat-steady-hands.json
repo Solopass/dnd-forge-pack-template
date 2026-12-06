@@ -5,6 +5,13 @@
   "source": "Example Pack",
   "ruleset": "2014",
   "entries": [
-    "You have practiced fine work under pressure. You gain proficiency with one set of artisan's tools, and you add double your proficiency bonus to checks made with it when you are not in combat."
+    "You have practiced fine work under pressure. You gain proficiency with one set of artisan's tools, and you add double your proficiency bonus to checks made with it when you are not in combat. You also gain a +1 bonus to initiative."
+  ],
+  "activities": [],
+  "modifiers": [
+    {
+      "target": "initiative",
+      "value": 1
+    }
   ]
 }

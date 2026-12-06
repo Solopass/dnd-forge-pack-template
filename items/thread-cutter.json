@@ -1,0 +1,36 @@
+{
+  "id": "example-pack:thread-cutter",
+  "name": "Thread Cutter",
+  "category": "weapon",
+  "source": "Example Pack",
+  "ruleset": "2014",
+  "weight": 1,
+  "weapon": {
+    "kind": "simple",
+    "ranged": false,
+    "properties": [
+      "finesse",
+      "light",
+      "thrown"
+    ],
+    "range": {
+      "normal": 20,
+      "long": 60
+    }
+  },
+  "activities": [
+    {
+      "id": "act-thread-cutter",
+      "name": "Thread Cutter",
+      "type": "attack",
+      "actionEconomy": "action",
+      "attackAbility": "dex",
+      "attackBonusFormula": "@mod+@prof",
+      "damageFormula": "1d4+@mod",
+      "damageType": "slashing"
+    }
+  ],
+  "entries": [
+    "A small hooked blade used by lamp-makers to trim wicks. Finesse, light, thrown (range 20/60)."
+  ]
+}
