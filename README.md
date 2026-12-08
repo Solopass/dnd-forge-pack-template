@@ -28,7 +28,7 @@ A Git repository with a `pack.json` at its root and content files beside it. dnd
 
 Full field details and examples: [PACK_GUIDE.md](https://github.com/Solopass/dnd-forge/blob/main/docs/PACK_GUIDE.md) in dnd-forge.
 
-Entries only work when they use the values the app understands: formula tokens (`@mod`, `@prof`, `@spell`, `@spell_dc`, `@spell_atk`, `@cantripd10`, ...), modifier targets (`ac.bonus`, `initiative`, `attack.ranged`, ...), damage types, weapon fields (`weapon.kind`, `ranged`, `properties`, `range`, `versatileDamage`) and pool ids. The full lists are in PACK_GUIDE's "Fields and allowed values" section. The validator notes unknown values (an unknown modifier target is dropped). Examples here: `items/thread-cutter.json` (weapon), `items/lamplighter-coat.json` (armor), `spells/spark-thread.json` (spell attack with upcast), `features/feat-steady-hands.json` (modifier).
+Entries only work when they use the values the app understands: formula tokens (`@mod`, `@prof`, `@spell`, `@spell_dc`, `@spell_atk`, `@cantripd10`, ...), modifier targets (`ac.bonus`, `initiative`, `attack.ranged`, ...), damage types, weapon fields (`weapon.kind`, `ranged`, `properties`, `range`, `versatileDamage`) and pool ids. The full lists are in PACK_GUIDE's "Fields and allowed values" section. The validator fails on unknown values (see "Validate locally" below). Examples here: `items/thread-cutter.json` (weapon), `items/lamplighter-coat.json` (armor), `spells/spark-thread.json` (spell attack with upcast), `features/feat-steady-hands.json` (modifier), `features/storm-fury.json` (a `rider`: a sheet button that adds 1d6 to melee weapon damage while it is on; see "Riders (class buttons)" in PACK_GUIDE).
 
 Paths are relative to the repo root; absolute paths and `..` are rejected.
 
@@ -71,7 +71,7 @@ bun install
 bun run content:validate --pack ../path-to-your-pack
 ```
 
-The report lists accepted, repaired and rejected entries; the command exits 1 if anything is rejected. The included GitHub Action (`.github/workflows/validate.yml`) runs the same check on every push and pull request.
+The report lists accepted, repaired and rejected entries; the command exits 1 if anything is rejected, and also (since dnd-forge v1.59) when an entry uses a value the app does not know: an unknown modifier target or condition, formula token, damage type or rider `appliesTo` value, or an activity that spends a resource pool nothing defines. Each is printed as an `Error:` line with the entry's name. The included GitHub Action (`.github/workflows/validate.yml`) runs the same check on every push and pull request.
 
 ## Workflows
 

@@ -1,0 +1,20 @@
+{
+  "id": "example-pack:storm-fury",
+  "name": "Storm Fury",
+  "category": "feature",
+  "source": "Example Pack",
+  "ruleset": "2014",
+  "entries": [
+    "As a bonus action you let the storm into your weapon. While Storm Fury is active, your melee weapon attacks deal an extra 1d6 lightning damage. It lasts for 1 minute.",
+    "On the sheet this adds a Storm Fury button: switch it on and the extra dice are added to your melee weapon damage rolls."
+  ],
+  "activities": [],
+  "rider": {
+    "id": "example-pack:storm-fury",
+    "label": "Storm Fury",
+    "mode": "toggle",
+    "appliesTo": ["melee_weapon_attack"],
+    "damageBonus": "1d6",
+    "damageType": "lightning"
+  }
+}
