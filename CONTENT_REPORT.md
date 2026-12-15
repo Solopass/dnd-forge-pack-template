@@ -14,12 +14,13 @@
 | Code | Severity | Entries |
 |---|---|---:|
 | no-image | low | 7 |
-| monster-no-saves | low | 2 |
+| feat-no-type | low | 1 |
+| monster-no-saves | low | 1 |
 | monster-no-senses | low | 1 |
 
 ## Cross-pack clashes
 
-Compared with 3466 entries (SRD built-ins and any other packs given): 0 exact name match(es), 1 near duplicate(s).
+Compared with 3464 entries (SRD built-ins and any other packs given): 0 exact name match(es), 1 near duplicate(s).
 
 | Kind | Category | This pack | Other | Other source |
 |---|---|---|---|---|
@@ -29,10 +30,10 @@ Compared with 3466 entries (SRD built-ins and any other packs given): 0 exact na
 
 | Score | Category | Name | File | Top issues |
 |---:|---|---|---|---|
-| 91 | monster | Moss Wraith | monsters/moss-wraith.md | monster-no-saves, monster-no-senses, no-image |
+| 94 | feat | Steady Hands | features/feat-steady-hands.json | feat-no-type, no-image |
 | 94 | monster | Lantern Moth | monsters/lantern-moth.json | monster-no-saves, no-image |
+| 94 | monster | Moss Wraith | monsters/moss-wraith.md | monster-no-senses, no-image |
 | 97 | armor | Lamplighter's Coat | items/lamplighter-coat.json | no-image |
-| 97 | feat | Steady Hands | features/feat-steady-hands.json | no-image |
 | 97 | feature | Storm Fury | features/storm-fury.json | no-image |
 | 97 | spell | Spark Thread | spells/spark-thread.json | no-image |
 | 97 | weapon | Thread Cutter | items/thread-cutter.json | no-image |
